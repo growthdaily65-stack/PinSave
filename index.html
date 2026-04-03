@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinSave - Pinterest Video Downloader | Free HD Download</title>
+<meta name="description" content="PinSave - Download Pinterest videos for free in 1080p, 2K, 4K HD quality. Fast, easy, no software needed. Works on all devices - phone, tablet, PC.">
+<meta name="keywords" content="pinterest video downloader, download pinterest video, pinterest downloader, pinterest video download free, pinterest hd download, pinsave">
+<meta name="author" content="PinSave">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pinsave.github.io/pinsave">
+<meta property="og:title" content="PinSave - Pinterest Video Downloader">
+<meta property="og:description" content="Download Pinterest videos free in HD quality. Fast and easy!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pinsave.github.io/pinsave">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PinSave - Pinterest Video Downloader">
+<meta name="twitter:description" content="Download Pinterest videos free in HD quality. Fast and easy!">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --red: #E60023; --dark: #111; --gray: #f5f5f5; --text: #333; --border: #e0e0e0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; color: var(--text); }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: #fff; z-index: 100;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+  .logo span:first-child { color: var(--red); }
+  .logo span:last-child { color: var(--dark); }
+  .menu-btn { background: none; border: none; cursor: pointer; padding: 4px; }
+  .menu-btn span { display: block; width: 26px; height: 3px; background: var(--dark); margin: 5px 0; border-radius: 2px; }
+
+  .hero { text-align: center; padding: 50px 24px 30px; background: linear-gradient(180deg, #fff5f5 0%, #fff 100%); }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 12px; }
+  .hero p { color: #666; font-size: 15px; margin-bottom: 28px; }
+
+  .input-wrap {
+    display: flex; border: 2px solid var(--border); border-radius: 12px;
+    overflow: hidden; background: #fff; box-shadow: 0 4px 20px rgba(230,0,35,0.08);
+    max-width: 600px; margin: 0 auto;
+  }
+  .input-wrap input { flex: 1; padding: 16px 14px; border: none; outline: none; font-size: 15px; color: var(--text); font-family: 'DM Sans', sans-serif; }
+  .paste-btn { background: none; border: none; padding: 0 12px; cursor: pointer; color: #888; font-size: 20px; border-right: 1px solid var(--border); }
+  .paste-btn:hover { color: var(--red); }
+  .download-btn { background: var(--red); color: #fff; border: none; padding: 16px 22px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .download-btn:hover { background: #c0001e; }
+
+  .ad-zone { margin: 24px auto; max-width: 600px; padding: 0 20px; }
+  .ad-box { background: var(--gray); border: 1px dashed #ccc; border-radius: 10px; height: 100px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .result { display: none; max-width: 600px; margin: 0 auto 30px; padding: 0 20px; }
+  .result.show { display: block; }
+  .video-info { display: flex; align-items: center; gap: 14px; background: var(--gray); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+  .video-thumb { width: 72px; height: 72px; border-radius: 8px; background: #333; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; overflow: hidden; }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .play-icon { position: absolute; width: 28px; height: 28px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .play-icon::after { content: '▶'; color: var(--red); font-size: 10px; margin-left: 2px; }
+  .video-title { font-weight: 600; font-size: 14px; color: var(--dark); }
+  .video-sub { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .format-table { width: 100%; border-collapse: collapse; }
+  .format-table th { text-align: left; padding: 10px 14px; font-size: 13px; color: #888; font-weight: 500; border-bottom: 2px solid var(--border); }
+  .format-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .format-table tr:last-child td { border-bottom: none; }
+  .dl-btn { background: var(--red); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .dl-btn:hover { background: #c0001e; }
+  .dl-btn.direct { background: #222; }
+  .more-btn { display: block; width: 100%; padding: 14px; margin-top: 16px; background: var(--dark); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  .error-box { background: #fff5f5; border: 1px solid #ffcccc; border-radius: 10px; padding: 14px 18px; color: var(--red); font-size: 14px; margin: 0 20px 20px; max-width: 560px; margin: 0 auto 20px; display: none; }
+  .error-box.show { display: block; }
+
+  .why-section { padding: 40px 24px; background: var(--gray); text-align: center; }
+  .why-section h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .why-section h2 span { color: var(--red); }
+  .why-section p { color: #666; font-size: 14px; line-height: 1.7; max-width: 560px; margin: 12px auto 0; }
+
+  /* AD MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.show { display: flex; }
+  .modal-box { background: #fff; border-radius: 16px; width: 90%; max-width: 380px; overflow: hidden; animation: popIn 0.3s ease; }
+  @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-ad-label { text-align: center; padding: 10px; font-size: 11px; letter-spacing: 1px; color: #999; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .modal-ad-content { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 30px 24px; text-align: center; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .mock-ad-logo { font-size: 40px; margin-bottom: 10px; }
+  .mock-ad-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; font-family: 'Syne', sans-serif; }
+  .mock-ad-sub { font-size: 13px; color: #aaa; line-height: 1.5; }
+  .mock-ad-cta { margin-top: 16px; background: var(--red); color: #fff; border: none; padding: 10px 28px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .modal-close-wrap { padding: 14px 20px; border-top: 1px solid var(--border); }
+  .modal-close-btn { width: 100%; padding: 12px; background: var(--dark); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  /* DRAWER */
+  .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; }
+  .drawer-overlay.show { display: block; }
+  .drawer { position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100%; background: #fff; z-index: 400; padding: 20px; transition: right 0.3s ease; overflow-y: auto; }
+  .drawer.open { right: 0; }
+  .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  .drawer-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--dark); }
+  .drawer-menu a { display: block; padding: 14px 0; font-size: 15px; font-weight: 500; color: var(--dark); text-decoration: none; border-bottom: 1px solid var(--border); }
+  .drawer-section { margin-top: 24px; }
+  .drawer-section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 12px; font-weight: 600; }
+  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .lang-grid a { font-size: 13px; color: #555; text-decoration: none; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+
+  /* LOADING */
+  .loading { display: none; text-align: center; padding: 30px; }
+  .loading.show { display: block; }
+  .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading p { color: #888; font-size: 14px; }
+
+  /* API KEY SETUP BOX */
+  .setup-box { background: #fffbea; border: 1px solid #ffe082; border-radius: 12px; padding: 16px; margin: 16px 20px; max-width: 560px; margin: 16px auto; font-size: 13px; }
+  .setup-box strong { color: #b8860b; }
+</style>
+</head>
+<body>
+
+<!-- ===== API KEY SETUP (শুধু আপনার জন্য) ===== -->
+<!--
+  👇 নিচের YOUR_RAPIDAPI_KEY_HERE এর জায়গায় আপনার RapidAPI key বসান
+  RapidAPI key পাওয়ার নিয়ম:
+  1. rapidapi.com এ free account খুলুন
+  2. "Pinterest Video Downloader" সার্চ করুন
+  3. Free plan subscribe করুন
+  4. API key copy করুন
+  5. নিচে বসান
+-->
+<script>
+  // ⬇ এখানে আপনার RapidAPI Key বসান
+  const RAPIDAPI_KEY = "ec7a69a2eemshe7b6333aef42004p14f74fjsn7008cd102399";
+</script>
+
+<nav>
+  <div class="logo"><span>Pin</span><span>Save</span></div>
+  <button class="menu-btn" onclick="openDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="hero">
+  <h1>Pinterest Video<br>Downloader</h1>
+  <p>Pinterest video download 1080p · 2K · 4K. Free. All devices.</p>
+  <div class="input-wrap">
+    <button class="paste-btn" onclick="pasteURL()" title="Paste">📋</button>
+    <input type="text" id="urlInput" placeholder="Paste Pinterest video URL here..." />
+    <button class="download-btn" onclick="fetchVideo()">Download</button>
+  </div>
+</div>
+
+<div class="ad-zone">
+  <div class="ad-box">ADVERTISEMENT</div>
+</div>
+
+<div class="error-box" id="errorBox">⚠️ <span id="errorMsg"></span></div>
+
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  <p>Fetching video info...</p>
+</div>
+
+<div class="result" id="result">
+  <div class="video-info">
+    <div class="video-thumb" id="thumbWrap">
+      <div class="play-icon"></div>
+    </div>
+    <div>
+      <div class="video-title" id="videoTitle">Pinterest Video</div>
+      <div class="video-sub" id="videoSub">Ready to download</div>
+    </div>
+  </div>
+  <table class="format-table">
+    <thead><tr><th>Type</th><th>Download</th></tr></thead>
+    <tbody id="formatList"></tbody>
+  </table>
+  <button class="more-btn" onclick="resetForm()">⬇ Download more Pinterest videos</button>
+</div>
+
+<div class="why-section">
+  <h2>Why Use Our <span>Pinterest Video Downloader?</span></h2>
+  <p>Our Pinterest video downloader makes it easy to download Pinterest videos in high quality, including Full HD, 2K, and 4K MP4 format. You can also download Pinterest images and GIFs. Whether you're on phone, tablet, or PC — just copy the link and start downloading directly from your browser. No software needed.</p>
+</div>
+
+<!-- AD MODAL -->
+<div class="modal-overlay" id="adModal">
+  <div class="modal-box">
+    <div class="modal-ad-label">Advertisement</div>
+    <div class="modal-ad-content">
+      <div class="mock-ad-logo">📱</div>
+      <div class="mock-ad-title">Your Ad Here</div>
+      <div class="mock-ad-sub">Ad network এর ad<br>এখানে দেখাবে</div>
+      <button class="mock-ad-cta">Learn More</button>
+    </div>
+    <div class="modal-close-wrap">
+      <button class="modal-close-btn" id="closeAdBtn" onclick="closeAdAndDownload()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="logo"><span>Pin</span><span>Save</span></div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-menu">
+    <a href="#">Pinterest Image Downloader</a>
+    <a href="#">Pinterest GIF Downloader</a>
+    <a href="#">Pinterest Private Downloader</a>
+    <a href="#">How to use PinSave?</a>
+  </div>
+  <div class="drawer-section">
+    <div class="drawer-section-title">Language</div>
+    <div class="lang-grid">
+      <a href="#">English</a><a href="#">বাংলা</a>
+      <a href="#">हिन्दी</a><a href="#">Español</a>
+      <a href="#">Français</a><a href="#">Deutsch</a>
+      <a href="#">Tiếng Việt</a><a href="#">Türkçe</a>
+      <a href="#">العربية</a><a href="#">中文</a>
+      <a href="#">日本語</a><a href="#">한국어</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentDownloadUrl = '';
+
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('drawerOverlay').classList.add('show');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('show');
+  }
+  function pasteURL() {
+    navigator.clipboard.readText().then(text => {
+      document.getElementById('urlInput').value = text;
+    }).catch(() => { document.getElementById('urlInput').focus(); });
+  }
+
+  function showError(msg) {
+    document.getElementById('errorMsg').textContent = msg;
+    document.getElementById('errorBox').classList.add('show');
+  }
+  function hideError() {
+    document.getElementById('errorBox').classList.remove('show');
+  }
+
+  async function fetchVideo() {
+    const url = document.getElementById('urlInput').value.trim();
+    if (!url) { showError('Please paste a Pinterest URL first!'); return; }
+    if (!url.includes('pinterest') && !url.includes('pin.it')) {
+      showError('Please enter a valid Pinterest URL!'); return;
+    }
+
+    // API key check
+    if (RAPIDAPI_KEY === "YOUR_RAPIDAPI_KEY_HERE") {
+      showError('⚙️ RapidAPI key এখনো বসানো হয়নি। নিচের guide দেখুন।');
+      return;
+    }
+
+    hideError();
+    document.getElementById('loading').classList.add('show');
+    document.getElementById('result').classList.remove('show');
+
+    try {
+      // RapidAPI — Pinterest Video Downloader API call
+      const response = await fetch(
+        `https://pinterest-video-and-image-downloader.p.rapidapi.com/pinterest?url=${encodeURIComponent(url)}`,
+        {
+          method: 'GET',
+          headers: {
+            'x-rapidapi-key': RAPIDAPI_KEY,
+            'x-rapidapi-host': 'pinterest-video-and-image-downloader.p.rapidapi.com'
+          }
+        }
+      );
+
+      const data = await response.json();
+      document.getElementById('loading').classList.remove('show');
+
+      if (!data || data.error) {
+        showError('Video খুঁজে পাওয়া যায়নি। সঠিক Pinterest URL দিন।');
+        return;
+      }
+
+      // Title
+      document.getElementById('videoTitle').textContent = data.title || 'Pinterest Video';
+      document.getElementById('videoSub').textContent = 'Ready to download • HD Quality';
+
+      // Thumbnail
+      if (data.thumbnail) {
+        document.getElementById('thumbWrap').innerHTML =
+          `<img src="${data.thumbnail}" alt="thumb"><div class="play-icon"></div>`;
+      }
+
+      // Format list
+      const tbody = document.getElementById('formatList');
+      tbody.innerHTML = '';
+
+      if (data.videos && data.videos.length > 0) {
+        data.videos.forEach((v, i) => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${v.quality || (i === 0 ? '1080p (HD)' : '720p')}</td>
+              <td><button class="dl-btn" onclick="showAd('${v.url}')">Download</button></td>
+            </tr>`;
+        });
+      } else if (data.url) {
+        tbody.innerHTML = `
+          <tr><td>1080p (HD)</td><td><button class="dl-btn" onclick="showAd('${data.url}')">Download</button></td></tr>
+          <tr><td>1080p (HD)</td><td><button class="dl-btn direct" onclick="showAd('${data.url}')">Download [Direct]</button></td></tr>`;
+      } else {
+        showError('Download link পাওয়া যায়নি।'); return;
+      }
+
+      document.getElementById('result').classList.add('show');
+
+    } catch (err) {
+      document.getElementById('loading').classList.remove('show');
+      showError('কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।');
+      console.error(err);
+    }
+  }
+
+  function showAd(downloadUrl) {
+    currentDownloadUrl = downloadUrl || '';
+    document.getElementById('adModal').classList.add('show');
+  }
+
+  function closeAdAndDownload() {
+    document.getElementById('adModal').classList.remove('show');
+    if (currentDownloadUrl) {
+      // Actual download trigger
+      const a = document.createElement('a');
+      a.href = currentDownloadUrl;
+      a.download = 'pinterest-video.mp4';
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('urlInput').value = '';
+    document.getElementById('result').classList.remove('show');
+    hideError();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('urlInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') fetchVideo();
+  });
+</script>
+</body>
+</html>
